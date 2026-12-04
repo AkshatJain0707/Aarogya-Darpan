@@ -27,8 +27,14 @@ def npm_run(*args: str) -> None:
 
 
 def main() -> None:
-    npm_run("ci", "--prefix", "web")
-    npm_run("run", "build", "--prefix", "web")
+    frontend_dist = ROOT / "web" / "dist" / "index.html"
+    if os.getenv("AAROGYA_PREBUILT_FRONTEND") == "1":
+        if not frontend_dist.is_file():
+            raise SystemExit("Prebuilt frontend requested, but web/dist/index.html is missing.")
+    else:
+        if not (ROOT / "web" / "node_modules" / ".bin" / "vite").exists():
+            npm_run("ci", "--prefix", "web")
+        npm_run("run", "build", "--prefix", "web")
     run([sys.executable, "scripts/setup_db.py"])
     run([sys.executable, "-m", "generator.cli", "--seed", "42"])
     run([sys.executable, "-m", "generator.chaos", "--seed", "42"])
