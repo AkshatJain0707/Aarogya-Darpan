@@ -1,0 +1,6 @@
+issues:
+  impossible_age: 1
+  missing_exposure_date: 1
+  unit_mixup: 1
+  duplicate_event: 1
+

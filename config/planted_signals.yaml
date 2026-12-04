@@ -1,0 +1,28 @@
+study: SF-001
+n_subjects: 2000
+arms: [PLACEBO, DRUG_A]
+background_events: 30
+background_event_probability: 0.015
+signals:
+  - id: S1
+    arm: DRUG_A
+    event: Hepatic enzyme increased
+    body_system: Investigations
+    true_rr: 3.0
+    baseline_probability: 0.02
+    onset: {shape: delayed, day: 45}
+  - id: S2
+    arm: DRUG_A
+    event: Rash
+    body_system: Skin and subcutaneous tissue disorders
+    true_rr: 1.8
+    baseline_probability: 0.025
+    onset: {shape: early, day: 7}
+  - id: S3
+    arm: DRUG_A
+    event: Syncope
+    body_system: Nervous system disorders
+    true_rr: 5.0
+    baseline_probability: 0.008
+    onset: {shape: constant, day: 0}
+
