@@ -1,0 +1,11 @@
+.git
+.venv
+work
+outputs
+tests
+.pytest_cache
+__pycache__
+**/__pycache__
+web/node_modules
+data/generated
+

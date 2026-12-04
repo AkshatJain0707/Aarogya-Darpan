@@ -28,6 +28,10 @@ From a PowerShell window in the repository root, run `.\start_aarogya_darpan.ps1
 
 For macOS/Linux or a preconfigured environment, install the requirements above, then run `python run_local.py` from the repository root.
 
+## Live deployment
+
+Vercel builds and serves the React frontend and FastAPI backend from one deployment. The build creates the deterministic synthetic demo database; public FAERS ingestion is not run automatically. To deploy with a Vercel account, run `vercel deploy --prod`. To make a temporary public deployment without signing in, run `npx --yes vercel@latest deploy --temporary`; use the claim URL printed by the CLI to keep it live under an account. The hosted DuckDB copy is ephemeral, so Dojo attempts and Naranjo assessments are demo-only and may reset between serverless instances.
+
 `FEATURE_AI` defaults to false. Forecasts describe report counts, not risk. FAERS co-reporting does not establish that a drug caused an event. All screens are educational and not medical advice.
 
 ## Trust boundaries

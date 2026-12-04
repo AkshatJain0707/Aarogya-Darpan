@@ -52,8 +52,8 @@ def health() -> dict[str, str | bool]:
     return {"status": "ok", "feature_ai": feature_ai}
 
 
-@app.get("/")
-def root() -> dict[str, str]:
+@app.get("/api/meta")
+def metadata() -> dict[str, str]:
     return {"name": "Aarogya Darpan", "notice": "This software is not medical advice."}
 
 

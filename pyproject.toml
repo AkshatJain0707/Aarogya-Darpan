@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aarogya-darpan"
+version = "0.1.0"
+description = "A synthetic-first pharmacovigilance signal detection lab"
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.1,<3", "fastapi>=0.115,<1", "uvicorn[standard]>=0.30,<1", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "httpx>=0.27,<1"]
+
+[tool.setuptools]
+packages = ["api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.vercel]
+entrypoint = "app:app"
+
+[tool.vercel.scripts]
+build = "python build_deploy.py"
+

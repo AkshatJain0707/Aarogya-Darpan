@@ -70,6 +70,13 @@ These are build/test artifacts and implementation checks. No claim is made here 
 - Terminology grouping currently uses available reported reaction terms; it does not claim a licensed MedDRA hierarchy or SOC mapping.
 - Before production use, prioritize multi-seed synthetic evaluation, independent statistical validation, primary-suspect sensitivity analysis, forecast calibration/backtesting, access control, deployment hardening, audit/retention policy, and applicable quality-system/regulatory assessment.
 
+## Hosting profile
+
+- `app.py` is the Vercel FastAPI entrypoint. It serves the API and mounts the Vite build so the browser UI and `/api/*` routes share one origin.
+- The Vercel build creates the synthetic demo database and model outputs from seed 42; it does not import FAERS automatically.
+- Each serverless instance copies the bundled DuckDB file into temporary storage. Dojo attempts and Naranjo assessments are therefore demo-only and are not guaranteed to persist across instances or cold starts.
+- The source supports a temporary, public Vercel deployment. Such a deployment expires unless the owner claims it in a Vercel account.
+
 ## Reproduce locally
 
 From the extracted release root in PowerShell:
