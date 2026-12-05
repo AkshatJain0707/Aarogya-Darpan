@@ -41,4 +41,3 @@ Keep AI off by default. The report drafter should accept a typed facts object as
 2. Complete FA/FB/FD forecasting and R2/R3/R4 recommendations, then run their leakage, baseline, calibration, and ranking evaluations.
 3. Add time replay and Dojo learner leaderboard/adaptation.
 4. Complete Dimension Dial channel remapping, linked brushing across charts, story captions, and 50,000-point performance profiling.
-

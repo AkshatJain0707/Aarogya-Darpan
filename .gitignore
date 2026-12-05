@@ -10,3 +10,5 @@ outputs/
 work/
 *.egg-info/
 
+.vercel
+.env*.local

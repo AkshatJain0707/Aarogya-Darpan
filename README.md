@@ -1,6 +1,6 @@
 # Aarogya Darpan
 
-Aarogya Darpan is a pharmacovigilance intelligence lab for synthetic clinical-trial data and public FAERS reports. It is an educational and analytical tool, not medical advice.
+Aarogya Darpan is an exploratory pharmacovigilance intelligence workspace. Its live analysis uses public FDA FAERS/openFDA reports; a separate synthetic sandbox supports method education. Spontaneous reports do not establish causality, incidence, or patient-level risk.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ python -m uvicorn api.main:app --reload
 
 In a second terminal run `cd web; npm.cmd ci; npm.cmd run dev`. Open the Vite URL printed by npm. The production frontend build is `npm.cmd run build` from `web/`.
 
-The app includes synthetic signal analytics, Method Arena, DQ checks, Dojo, an educational Naranjo form, triage suggestions, and accrual forecasts. To import public openFDA reports, run `python -m loaders.openfda --drugs atorvastatin metformin lisinopril omeprazole amoxicillin`. Each invocation is bounded to five pages per drug and resumes from the last committed page. Set `OPENFDA_API_KEY` in the environment for authenticated rate limits. The loader stores structured report fields, not narrative text.
+The live product supports medicine search (including selected aliases), seventeen core visual views plus a conditional medicine-comparison view, an animated signal multiverse sphere, an eight-axis evidence signature, interactive evidence tables, a 2D/3D signal landscape, sample-quality and subgroup summaries, transparent 2×2 signal screening, and an eight-model rolling-origin forecast comparison with interval calibration. It also supports local reviewer states and notes, JSON evidence-pack and CSV export, and an optional evidence-bounded AI brief. The synthetic sandbox remains separate. Sample-derived profile charts summarize at most 250 matched reports and must not be interpreted as population estimates. Reviewer notes are stored in the current browser only; they are not shared, centrally audited, or persisted to a server. Do not enter patient identifiers or case narratives. The openFDA source is updated quarterly and may lag; set `OPENFDA_API_KEY` server-side for higher public API limits.
 
 ### One-command local run (Windows)
 
@@ -30,9 +30,11 @@ For macOS/Linux or a preconfigured environment, install the requirements above, 
 
 ## Live deployment
 
-Vercel builds and serves the React frontend and FastAPI backend from one deployment. The build creates the deterministic synthetic demo database; public FAERS ingestion is not run automatically. To deploy with a Vercel account, run `vercel deploy --prod`. To make a temporary public deployment without signing in, run `npx --yes vercel@latest deploy --temporary`; use the claim URL printed by the CLI to keep it live under an account. The hosted DuckDB copy is ephemeral, so Dojo attempts and Naranjo assessments are demo-only and may reset between serverless instances.
+Vercel serves the React frontend and FastAPI endpoints from one deployment. The live analysis queries the public openFDA API on demand and uses a short in-process cache. Configure `OPENAI_API_KEY` as a Vercel server-side environment secret to enable generated evidence briefs; the browser never receives the key. The synthetic demo database is still built for the educational sandbox and its write interactions are ephemeral on serverless instances.
 
-`FEATURE_AI` defaults to false. Forecasts describe report counts, not risk. FAERS co-reporting does not establish that a drug caused an event. All screens are educational and not medical advice.
+Forecasts describe report counts, not risk. FAERS co-reporting does not establish that a drug caused an event. All screens are exploratory and not medical advice.
+
+The live workspace is an analytical prototype. Organization-level access controls, server-side case management, validated signal-management procedures, regulatory quality systems, and clinical/regulatory validation are outside this release.
 
 ## Trust boundaries
 
@@ -40,4 +42,3 @@ Vercel builds and serves the React frontend and FastAPI backend from one deploym
 - FAERS reports do not prove a drug caused an event.
 - Disproportionality is an association measure, not a causal assessment.
 - This software does not provide medical advice.
-

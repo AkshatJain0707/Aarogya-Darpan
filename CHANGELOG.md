@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.0 - 2026-12-05
+
+- Reframed the live workspace as an animated pharmacovigilance multiverse, with a spherical evidence scene and clickable high-priority signal nodes.
+- Added an eight-axis, inspectable signal signature that distinguishes event-level association metrics from product-level reporting context.
+- Expanded the report-volume forecast council to eight transparent candidate models and added a separate rolling-origin interval-calibration view.
+- Raised the workspace to seventeen core views plus a conditional medicine comparison.
+
+## 0.2.0 - 2026-12-05
+
+- Expanded the live workspace from nine to fifteen interactive views, adding report seasonality and age-by-sex heatmaps, sample-field completeness, sampled event severity mix, rolling-origin forecast model comparison, and review-score driver decomposition.
+- Added expandable per-chart data tables, method notes, and concise auto-generated summaries.
+- Added backend-generated report-profile completeness and subgroup aggregates, an observed 2×2 table, chi-square, Evans screening criteria, score component contributions, and a suggested human-review action for each candidate.
+- Improved the exploratory report-volume forecast with recent-level, damped-trend, and seasonal-naive rolling-origin comparisons, MASE, baseline comparison, and prior-fold-calibrated 80% interval coverage.
+- Added a browser-local analyst workspace for review state and notes, plus an aggregate JSON evidence-pack export alongside CSV review export.
+- Kept all sample-derived charts labeled as bounded-sample descriptions and retained the FAERS non-causality and non-risk limitations.
+- Verified Python syntax compilation and a Vite production build. Vite reports the ECharts core chunk remains above 500 kB; no clinical, regulatory, multi-user, or server-side audit validation was performed.
+
 ## 0.1.0 - 2026-12-04
 
 - Established the Aarogya Darpan product foundation, database schema, API shell, and React/Vite interface.
@@ -14,4 +31,3 @@
 - Split the production bundle into React, ECharts core, WebGL, and rendering dependencies; the build now completes without Vite's oversized-chunk warning.
 - Verified database initialization, API handlers, generator repeatability, loader resume, DQ catch rate, model provenance, and hand-computed 2×2/scoreboard tables: 12 pytest checks pass. Vite production build passes.
 - Still not complete: FA/FB forecast families, R2/R4 recommenders, learner leaderboard/adaptation, command palette/shareable URL state/light theme, full 8-channel remapping/linked brushing, 50k-point performance profiling, and a visual browser/accessibility review. The current ECharts bundle exceeds Vite's 500 kB warning threshold.
-

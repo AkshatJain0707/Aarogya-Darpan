@@ -1,2 +1,1 @@
 """Aarogya Darpan API package."""
-

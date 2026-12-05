@@ -5,12 +5,18 @@ from pathlib import Path
 from typing import Any, Literal
 import json
 import uuid
+from api.live_intelligence import router as live_intelligence_router
 
 import duckdb
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="Aarogya Darpan API", version="0.1.0")
+app = FastAPI(
+    title="Aarogya Darpan API",
+    version="0.1.0",
+    telemetry={"tracing": False, "metrics": False, "logs": False},
+)
+app.include_router(live_intelligence_router)
 ROOT = Path(__file__).resolve().parents[1]
 DATABASE = Path(os.getenv("SIGNALFORGE_DB", ROOT / "data" / "signalforge.duckdb"))
 
@@ -158,4 +164,3 @@ def save_causality(payload: CausalityAnswers) -> dict[str, Any]:
                            [assessment_id,payload.source,payload.drug,payload.event,json.dumps(payload.answers,sort_keys=True),score,category])
     return {"assessment_id": assessment_id, "total_score": score, "category": category,
             "notice": "Educational assessment only; it does not establish causation."}
-

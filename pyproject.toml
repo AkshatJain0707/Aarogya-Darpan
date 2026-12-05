@@ -23,4 +23,3 @@ entrypoint = "app:app"
 
 [tool.vercel.scripts]
 build = "python build_deploy.py"
-

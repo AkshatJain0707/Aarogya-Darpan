@@ -22,4 +22,3 @@ if (-not $NpmCommand) { throw 'Node.js 20+ and npm are required. Install Node.js
 if ($LASTEXITCODE -ne 0) { throw 'Frontend dependency installation failed.' }
 & $VenvPython run_local.py
 exit $LASTEXITCODE
-

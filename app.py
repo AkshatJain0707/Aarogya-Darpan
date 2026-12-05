@@ -25,4 +25,3 @@ frontend_dist = ROOT / "web" / "dist"
 if not frontend_dist.is_dir():
     raise RuntimeError("Frontend build is missing. Run the Vercel build command first.")
 app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
-
