@@ -1,0 +1,78 @@
+{
+  "product": "Aarogya Darpan",
+  "release": "0.3.0",
+  "prepared_date": "2026-12-05",
+  "live_url": "https://aarogya-darpan-seven.vercel.app/",
+  "repository": "https://github.com/AkshatJain0707/Aarogya-Darpan",
+  "release_commit": "04ab4d44afc0ae43b1383f5b3e8098095b1fbaf7",
+  "vercel_deployment": "2PM9ABXGSUzuAyEQJCNBZnPNAQJB",
+  "release_stages": [
+    "Specification and architecture review",
+    "Public openFDA/FAERS analysis path with bounded sample",
+    "Transparent 2x2, PRR, ROR, chi-square, and Evans screen",
+    "Decomposed reviewer prioritization and browser-local workflow",
+    "Eight-candidate report-volume forecast with rolling-origin comparison",
+    "17-chart multiverse dashboard, clickable signal sphere, and 8D signature",
+    "Build verification, Vercel production deployment, GitHub release"
+  ],
+  "live_forecast_candidates": [
+    "Seasonal naive",
+    "Recent 3-month level",
+    "Recent 6-month level",
+    "Trailing 12-month level",
+    "Weighted recent level (0.2/0.3/0.5)",
+    "Damped trend (factor 0.72)",
+    "Linear trend on latest 12 months",
+    "Exponential smoothing (alpha 0.3)"
+  ],
+  "live_recommendation_methods": {
+    "association": ["PRR", "ROR", "ROR lower 95%", "Pearson chi-square"],
+    "evans_screen": {"prr_min": 2, "chi_square_min": 4, "co_reports_min": 3},
+    "score_weights": {"strength": 0.4, "confidence": 0.3, "volume": 0.2, "sample_severity": 0.1},
+    "notes": "Active score weights are renormalized when no matching sampled event exists. The screen is for human review only."
+  },
+  "synthetic_sandbox": {
+    "seed": 42,
+    "subjects": 2000,
+    "adverse_events": 1139,
+    "planted_signals": 3,
+    "injected_data_quality_issues": 4,
+    "accrual_model": "Historical mean with last-value baseline and Poisson-style forecast intervals",
+    "triage_model": "Weighted lower ROR bound, seriousness share, and log case count; compared against random and PRR-only baselines",
+    "deployment_build_metrics": {
+      "accrual_mase": 4.538,
+      "seasonal_naive_mase": 1.005,
+      "interval_coverage_80": 0.091,
+      "rolling_origins": 22,
+      "beats_baseline": false,
+      "triage_precision_at_5": 0.6,
+      "triage_ndcg_at_5": 1.0,
+      "random_precision_at_5": 0.0,
+      "prr_precision_at_5": 0.6
+    }
+  },
+  "ai_analyzer": {
+    "configured_default_model": "gpt-6-luna",
+    "production_api_key_configured_at_verification": false,
+    "generated_analysis_run": false
+  },
+  "verification": {
+    "vite_build": "passed",
+    "python_syntax_compile": "passed",
+    "forecast_smoke": {"status": "passed", "models": 8, "forecast_points": 3, "rolling_origins": 19},
+    "live_visual_inspection": "17 core chart views, signal sphere, 8D signature, and responsive header verified",
+    "vercel_deployment": "completed and production alias assigned",
+    "github_head_verified": true,
+    "build_warnings": ["ECharts core chunk 610.36 kB raw / 204.71 kB gzip, above Vite 500 kB threshold"],
+    "npm_audit": {"moderate": 2, "high": 1, "critical": 0}
+  },
+  "limitations": [
+    "FAERS co-reporting does not establish causality, incidence, or patient-level risk.",
+    "Profile charts use a bounded sample of at most 250 reports and are not population estimates.",
+    "Forecasts describe report volume only; reported candidate error uses the same folds used for candidate selection and may be optimistic.",
+    "Review notes are stored in the current browser only; there is no shared audit trail or server-side case management.",
+    "AI Analyzer was unavailable because OPENAI_API_KEY was not configured.",
+    "Clinical/regulatory validation, formal security review, and large-scale performance validation were not completed."
+  ]
+}
+
